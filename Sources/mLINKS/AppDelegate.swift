@@ -6,7 +6,7 @@ import mLINKSCore
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let store = LinkStore(directory: LinkStore.defaultDirectory)
-    let updates = UpdateEngine.shared  // mise à jour automatique commune (_tools/shared/Updater.swift)
+    let updates = UpdateEngine.shared  // mise à jour automatique commune (DEV/_TOOLS/shared/Updater.swift)
     private var statusItem: NSStatusItem?
     private var observers: [NSObjectProtocol] = []
     private lazy var services = ServicesProvider(store: store)
