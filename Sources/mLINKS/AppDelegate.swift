@@ -26,6 +26,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSUpdateDynamicServices()
         updates.configure(repo: "mLINKS", lang: { Bundle.main.preferredLocalizations.first ?? "en" })
         updates.autoCheck = { UserDefaults.standard.object(forKey: "autoUpdate") as? Bool ?? true }
+        updates.autoInstall = { UserDefaults.standard.object(forKey: "autoUpdate") as? Bool ?? true }
+        updates.canInstall = { !NSApp.isActive }   // pas de relance pendant qu'on se sert de l'appli
         updates.start()
         if CommandLine.arguments.contains("--dump-menu") { dumpMenu(); exit(0) } // essai : le menu tel qu'il serait construit, couleurs comprises
 
